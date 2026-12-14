@@ -1,4 +1,4 @@
-# Project: Pacifica (Alpha)
+# Project: Pacifica
 
 **Project: Pacifica** is a SNES ROM hack for **Donkey Kong Country 3: Dixie Kong's Double Trouble!** that restores and ports **World 9: Pacifica** (originally exclusive to the Game Boy Advance version) back to the Super Nintendo — **100% built from vanilla SNES level tilesets, graphics, sprites, and sound effects**, with a custom 2-layer overworld submap featuring an animated HDMA lake and waterfall.
 
