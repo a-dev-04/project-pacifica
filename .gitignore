@@ -1,0 +1,9 @@
+*.sfc
+*.smc
+*.gba
+*.sav
+*.srm
+assets/Pacifica_MainMapPath.bin
+__pycache__/
+*.pyc
+.DS_Store
