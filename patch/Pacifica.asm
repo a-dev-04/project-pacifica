@@ -1380,6 +1380,15 @@ Pacifica_SaveSRAM:
 	LDA.w $05B5
 	LDY.w #$00DD
 	STA.b [$D0],y
+	; Persist 16-byte Pacifica progress/Koin block ($06B0..$06BF -> [$D0]+$E0..$EF)
+	LDX.w #$000F
+	LDY.w #$00EF
+.save_pac:
+	LDA.w !PAC_RAM,x
+	STA.b [$D0],y
+	DEY
+	DEX
+	BPL.b .save_pac
 	REP.b #$20
 	RTL
 
@@ -1388,11 +1397,35 @@ Pacifica_LoadSRAM:
 	LDY.w #$00DD
 	LDA.b [$D0],y
 	STA.w $05B5
+	; Restore 16-byte Pacifica progress/Koin block ([$D0]+$E0..$EF -> $06B0..$06BF)
+	LDX.w #$000F
+	LDY.w #$00EF
+.load_pac:
+	LDA.b [$D0],y
+	STA.w !PAC_RAM,x
+	DEY
+	DEX
+	BPL.b .load_pac
 	REP.b #$20
 	JSR.w Pacifica_SetTwoBonusBits
 if !PACIFICA_QUICK_TEST
 	JSR.w Pacifica_UnlockAllTest
 endif
+	; Guard: if saved inside World 9 ($05E5 == 9) while Pacifica's Wrinkly ($06B9 bit 0)
+	; is not unlocked (e.g. legacy save or reset progress), spawn safely at Main Map Wrinkly!
+	LDA.w $05E5
+	CMP.w #!PACIFICA_WORLD_ID
+	BNE.b .done
+	LDA.w !PAC_WRINKLY
+	BIT.w #$0001
+	BNE.b .done
+	STZ.w $05E5                ; World 0 = Main Map (Northern Kremisphere)
+	LDA.w #$0001
+	STA.w $05E7                ; Node 1 = Main Map Wrinkly's Save Cave
+	STZ.w $05E3
+	STZ.w $05ED
+	STZ.w $05EF
+.done:
 	RTL
 
 ; Mark bit $10 ("3rd bonus N/A") on Pacifica's 6 two-bonus levels ($06B1..$06B6) so 2/2 bonuses raise the full flagpole!
