@@ -105,3 +105,7 @@ If you want every Pacifica level unlocked immediately for testing, open `patch/P
 ```
 
 Then re-run `build.sh` / `build.bat`.
+
+
+Credits: SNES Pacifica world design is based on izzyvicious artwork https://www.reddit.com/r/donkeykong/comments/1hevhx0/pacifica_dkc3_snes_by_izzyvicious/
+
